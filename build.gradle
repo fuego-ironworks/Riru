@@ -34,7 +34,7 @@ ext {
     riruMinApiVersion = 24
 
     repo = new FileRepository(rootProject.file(".git"))
-    gitObjectId = repo.refDatabase.exactRef("refs/remotes/origin/master").objectId
+    gitObjectId = repo.resolve("HEAD")
     gitCommitId = gitObjectId.abbreviate(10).name()
     gitCommitCount = StreamSupport.stream(new Git(repo).log().add(gitObjectId).call().spliterator(), false).count()
 
